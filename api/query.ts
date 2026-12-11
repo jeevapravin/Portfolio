@@ -48,7 +48,7 @@ If asked questions outside Jeeva's scope, guide the user back politely, stating 
 
 export default async function handler(req: any, res: any) {
   try {
-    if (req.method !== 'POST') {
+    if (req.method !== "POST") {
       return res.status(405).json({ error: "Method not allowed" });
     }
 
@@ -58,64 +58,71 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: "Empty query payload." });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : "";
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
 
     if (!apiKey) {
       return res.json({
-        reply: \`[OFFLINE MODE] Core telemetry link is currently unprovisioned. Please ensure GEMINI_API_KEY is configured in your Environment Secrets.\\n\\nFallback validation on Jeeva's local stack: True. Dijkstra routing and Tailscale nodes are fully functional offline.\`
+        reply: `[OFFLINE MODE] Core telemetry link is currently unprovisioned. Please ensure GEMINI_API_KEY is configured in your Environment Secrets.\n\nFallback validation on Jeeva's local stack: True. Dijkstra routing and Tailscale nodes are fully functional offline.`,
       });
     }
 
     const contents: any[] = [];
-    
-    if (history && Array.isArray(history)) {
+
+    if (Array.isArray(history)) {
       history.forEach((h: any) => {
         contents.push({
           role: h.role === "user" ? "user" : "model",
-          parts: [{ text: h.text }]
+          parts: [{ text: h.text }],
         });
       });
     }
 
     contents.push({
       role: "user",
-      parts: [{ text: message }]
+      parts: [{ text: message }],
     });
 
-    const response = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=\${apiKey}\`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTIONS }]
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-        contents: contents,
-        generationConfig: {
-          temperature: 0.15
-        }
-      })
-    });
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: SYSTEM_INSTRUCTIONS }],
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.15,
+          },
+        }),
+      },
+    );
 
     if (!response.ok) {
-      const errorData = await response.text().catch(() => null);
-      console.error("Gemini API HTTP Error:", errorData);
-      return res.status(500).json({ 
-        error: "Link error with the Core intelligence array.", 
-        details: \`Gemini API responded with \${response.status}: \${errorData}\` 
+      const errorData = await response.text().catch(() => "");
+      console.error("Gemini API HTTP error:", response.status, errorData);
+
+      return res.status(500).json({
+        error: "Link error with the Core intelligence array.",
+        details: `Gemini API responded with HTTP ${response.status}.`,
       });
     }
 
     const data = await response.json();
-    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "[EMPTY REPLAY DIRECTIVE RECEIVED]";
-    return res.json({ reply: replyText });
+    const replyText =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "[EMPTY REPLAY DIRECTIVE RECEIVED]";
 
-  } catch (error: any) {
+    return res.json({ reply: replyText });
+  } catch (error) {
     console.error("FATAL VERCEL WRAPPER ERROR:", error);
-    return res.status(500).json({ 
-      error: "Link error with the Core intelligence array.", 
-      details: error?.message || String(error)
+
+    return res.status(500).json({
+      error: "Link error with the Core intelligence array.",
     });
   }
 }

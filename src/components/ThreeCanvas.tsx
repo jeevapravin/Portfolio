@@ -508,9 +508,20 @@ export default function ThreeCanvas({ scrollYProgress }: ThreeCanvasProps) {
 
     // 8. Dynamic Animation Rendering Loop
     let lastTime = performance.now();
-    let animFrame: number;
+    let animFrame = 0;
+    let isVisible = true;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const tick = () => {
+      if (!isVisible && !prefersReducedMotion) {
+        animFrame = requestAnimationFrame(tick);
+        return;
+      }
       const now = performance.now();
       const delta = (now - lastTime) / 1000;
       lastTime = now;
@@ -625,13 +636,16 @@ export default function ThreeCanvas({ scrollYProgress }: ThreeCanvasProps) {
       tetherLine.geometry.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
-      animFrame = requestAnimationFrame(tick);
+      if (!prefersReducedMotion) {
+        animFrame = requestAnimationFrame(tick);
+      }
     };
     tick();
 
     // 9. Clean resources on unmount
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       cancelAnimationFrame(animFrame);
       if (container.contains(renderer.domElement)) {

@@ -17,7 +17,7 @@ export interface TimelineEntry {
   duration: string;
   summary: string;
   details: string[];
-  systemLoad: string; // e.g. "INFRA_STREAM // OK"
+  systemLoad: string;
   metrics: { label: string; value: string }[];
 }
 
@@ -26,7 +26,7 @@ export interface PayloadProject {
   title: string;
   category: string;
   content: string;
-  visualType: "knowledge-os" | "goalmind" | "pulse-chennai" | "multimodal-svd";
+  visualType: "knowledge-os" | "goalmind" | "docs-platform" | "shell-ai";
   metric: string;
   status: string;
 }

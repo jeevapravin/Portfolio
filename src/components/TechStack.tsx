@@ -1,96 +1,92 @@
 import React from "react";
-import { Cpu, Terminal, Layers, Server } from "lucide-react";
+import { Code2, Layers, Server, Cpu } from "lucide-react";
 import { motion } from "motion/react";
 import FuzzyText from "./FuzzyText";
 
 export default function TechStack() {
   const techCategories = [
     {
-      title: "AI SYSTEMS",
-      icon: <Cpu size={16} className="text-amber-500" />,
-      items: ["Agentic AI", "Multi-Agent Systems", "RAG", "Knowledge Graphs", "LLM Applications"],
-      status: "ACTIVE",
+      title: "LANGUAGES",
+      icon: <Code2 size={16} className="text-amber-500" aria-hidden="true" />,
+      items: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "Go"],
+      status: "CORE",
     },
     {
-      title: "CORE STACK",
-      icon: <Terminal size={16} className="text-cyan-400" />,
-      items: ["Python", "FastAPI", "Js", "React", "SQL"],
-      status: "PRIMARY",
+      title: "FRONTEND & BACKEND",
+      icon: <Layers size={16} className="text-cyan-400" aria-hidden="true" />,
+      items: ["React", "Next.js", "Node.js", "FastAPI", "REST API Design"],
+      status: "PRODUCTION",
     },
     {
-      title: "MACHINE LEARNING",
-      icon: <Layers size={16} className="text-emerald-400" />,
-      items: ["PyTorch", "XGBoost", "LightGBM", "Scikit-Learn", "TensorFlow"],
-      status: "TRAINED",
+      title: "DATABASES & DEVOPS",
+      icon: <Server size={16} className="text-emerald-400" aria-hidden="true" />,
+      items: ["PostgreSQL", "Qdrant", "Docker", "Git/GitHub", "Nginx"],
+      status: "INFRA",
     },
     {
-      title: "INFRASTRUCTURE",
-      icon: <Server size={16} className="text-purple-400" />,
-      items: ["Linux", "SSH", "Tailscale", "Docker", "Redis"],
-      status: "ONLINE",
+      title: "AI / ML & CS CORE",
+      icon: <Cpu size={16} className="text-purple-400" aria-hidden="true" />,
+      items: ["RAG", "LLM Integration", "OOP", "DSA", "DBMS", "Computer Networks", "Agile/SDLC"],
+      status: "SYSTEMS",
     },
   ];
 
   return (
-    <section id="tech-stack" className="relative py-24 bg-transparent border-b border-zinc-800/60 font-sans">
-      {/* Absolute Backdrop Grid */}
-      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+    <section
+      id="tech-stack"
+      aria-labelledby="tech-stack-heading"
+      className="relative py-24 bg-transparent border-b border-zinc-800/60 font-sans"
+    >
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Header Indicator */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-14"
         >
-          <div className="flex items-center gap-2 font-mono text-xs text-zinc-500 mb-2">
-            <span className="w-2 h-2 bg-cyan-500 rounded-full animate-pulse" />
-            <span>SYSTEM_NODE: CORE_CAPABILITIES // TECH_STACK_SCAN</span>
+          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 mb-2">
+            <span className="w-2 h-2 bg-cyan-500 rounded-full animate-pulse" aria-hidden="true" />
+            <span>TECH_MATRIX // CORE_CAPABILITIES</span>
           </div>
-          <div className="select-text">
+          <h2 id="tech-stack-heading" className="select-text">
             <FuzzyText
-              fontSize="clamp(1.8rem, 4.8vw, 3rem)"
+              fontSize="clamp(1.75rem, 4.4vw, 3rem)"
               fontWeight={800}
               color="#ffffff"
               enableHover={true}
-              baseIntensity={0.06}
-              hoverIntensity={0.4}
-              fuzzRange={15}
+              baseIntensity={0.05}
+              hoverIntensity={0.35}
+              fuzzRange={12}
               glitchMode={true}
               glitchInterval={6000}
-              glitchDuration={200}
+              glitchDuration={180}
               className="font-extrabold font-sans uppercase block"
-              style={{
-                marginLeft: "-35px",
-                marginTop: "-6px",
-              }}
             >
-              CORE TECHNOLOGIES
+              TECHNICAL STACK
             </FuzzyText>
-          </div>
-          <p className="text-zinc-500 font-mono text-xs mt-2 uppercase tracking-wide">
-            PRIMARY ARSENAL / DEPLOYMENT READY
+          </h2>
+          <p className="text-zinc-400 font-mono text-xs mt-2 uppercase tracking-wide">
+            LANGUAGES / FRAMEWORKS / DATABASES / AI &amp; CS FUNDAMENTALS
           </p>
         </motion.div>
 
-        {/* Tech Stack Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {techCategories.map((category, idx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
+              key={category.title}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative bg-[#09090b]/80 border border-zinc-800 p-6 rounded-sm hover:border-zinc-700 hover:bg-zinc-900/60 transition-all duration-300"
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="group relative bg-[#09090b]/85 border border-zinc-800 p-6 rounded-sm hover:border-zinc-700 hover:bg-zinc-900/60 transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Top Accent Line */}
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-              
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
+
+              <div>
+                <div className="flex items-center gap-3 mb-6">
                   <div className="p-2 bg-zinc-950 border border-zinc-800/80 rounded-sm">
                     {category.icon}
                   </div>
@@ -98,20 +94,22 @@ export default function TechStack() {
                     {category.title}
                   </h3>
                 </div>
+
+                <ul className="space-y-2.5 font-mono text-xs text-zinc-300">
+                  {category.items.map((item) => (
+                    <li key={item} className="flex items-center gap-3 group/item">
+                      <span className="text-zinc-600 group-hover/item:text-cyan-400 transition-colors duration-200" aria-hidden="true">
+                        ▹
+                      </span>
+                      <span className="group-hover/item:text-white transition-colors duration-200">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <ul className="space-y-3 font-mono text-xs text-zinc-400">
-                {category.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 group/item">
-                    <span className="text-zinc-700 group-hover/item:text-cyan-500 transition-colors duration-300">▹</span>
-                    <span className="group-hover/item:text-zinc-200 transition-colors duration-300">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
               <div className="mt-8 pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-[10px]">
-                <span className="text-zinc-600 uppercase">SYS_STATUS</span>
-                <span className="text-cyan-500/80 font-semibold tracking-wider">[{category.status}]</span>
+                <span className="text-zinc-500 uppercase">MODULE</span>
+                <span className="text-cyan-400/90 font-semibold tracking-wider">[{category.status}]</span>
               </div>
             </motion.div>
           ))}

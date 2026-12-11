@@ -1,71 +1,97 @@
-export default async function handler(req: any, res: any) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: "Method not allowed" });
+interface ApiRequest {
+  method?: string;
+  body?: unknown;
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  json: (payload: unknown) => void;
+}
+
+interface ContactPayload {
+  name?: unknown;
+  email?: unknown;
+  subject?: unknown;
+  message?: unknown;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const { name, email, subject, message } = req.body || {};
+  const body = (req.body && typeof req.body === "object" ? req.body : {}) as ContactPayload;
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const subject = typeof body.subject === "string" ? body.subject.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Missing required contact payload fields." });
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY?.trim();
 
   if (!resendKey) {
     return res.status(200).json({
       success: false,
       fallback: true,
-      message: "RESEND_API_KEY environment variable is not configured. Redirecting request parameter payload to native SMTP client fallback."
+      message: "RESEND_API_KEY environment variable is not configured. Redirecting to your email client.",
     });
   }
 
   try {
-    const rawSubject = subject || "SECURE PORTAL MESSAGE";
+    const rawSubject = subject || "Portfolio Inquiry";
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${resendKey}`,
-        "Content-Type": "application/json"
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "JP Portal <onboarding@resend.dev>",
+        from: "JP Portfolio <onboarding@resend.dev>",
         to: "jeevapravinhere@gmail.com",
         reply_to: email,
-        subject: `[JP_PORTAL] ${rawSubject}`,
+        subject: `[PORTFOLIO] ${rawSubject}`,
         html: `
           <div style="font-family: sans-serif; padding: 24px; background-color: #0c0c0e; color: #f4f4f5; border: 1px solid #27272a; border-radius: 6px; max-width: 600px; margin: 0 auto;">
-            <h2 style="color: #22d3ee; border-bottom: 1px solid #27272a; padding-bottom: 12px; margin-top: 0; font-family: monospace;">[ SECURE TELEMETRY RECEIVED ]</h2>
-            <p style="margin: 16px 0;"><strong>Sender Name:</strong> ${name}</p>
-            <p style="margin: 16px 0;"><strong>Sender Email:</strong> <a href="mailto:${email}" style="color: #22d3ee; text-decoration: none;">${email}</a></p>
-            <p style="margin: 16px 0;"><strong>Subject:</strong> ${rawSubject}</p>
+            <h2 style="color: #22d3ee; border-bottom: 1px solid #27272a; padding-bottom: 12px; margin-top: 0; font-family: monospace;">NEW PORTFOLIO MESSAGE</h2>
+            <p style="margin: 16px 0;"><strong>Sender Name:</strong> ${escapeHtml(name)}</p>
+            <p style="margin: 16px 0;"><strong>Sender Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #22d3ee; text-decoration: none;">${escapeHtml(email)}</a></p>
+            <p style="margin: 16px 0;"><strong>Subject:</strong> ${escapeHtml(rawSubject)}</p>
             <div style="margin-top: 24px; padding: 16px; background-color: #050506; border-left: 3px solid #22d3ee; font-family: monospace; border-radius: 4px;">
-              <p style="margin: 0; white-space: pre-wrap; color: #e4e4e7; line-height: 1.6;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+              <p style="margin: 0; white-space: pre-wrap; color: #e4e4e7; line-height: 1.6;">${escapeHtml(message)}</p>
             </div>
-            <p style="font-size: 11px; color: #71717a; margin-top: 32px; border-top: 1px solid #27272a; padding-top: 12px; text-align: center; font-family: monospace;">Sent via JP Secure Core Comms Gateway Layer</p>
           </div>
-        `
-      })
+        `,
+      }),
     });
 
     if (response.ok) {
       const data = await response.json();
       return res.json({ success: true, fallback: false, data });
-    } else {
-      const errData = await response.json();
-      console.error("Resend API Error details:", errData);
-      return res.status(500).json({ 
-        success: false, 
-        error: "Mailing service reported transmission failure.", 
-        details: errData 
-      });
     }
 
-  } catch (error: any) {
+    const errText = await response.text().catch(() => "");
+    console.error("Resend API Error details:", response.status, errText);
+    return res.status(502).json({
+      success: false,
+      error: "Mailing service reported transmission failure.",
+    });
+  } catch (error) {
     console.error("Mailing Route Error:", error);
-    return res.status(500).json({ 
-      success: false, 
+    return res.status(500).json({
+      success: false,
       error: "Error contacting external mailing gateway service.",
-      details: error.message 
     });
   }
 }

@@ -29,20 +29,20 @@ interface CustomCanvasElement extends HTMLCanvasElement {
 
 const FuzzyText: React.FC<FuzzyTextProps> = ({
   children,
-  fontSize = 'clamp(4rem, 10vw, 10rem)',
-  fontWeight = 900,
+  fontSize = 'clamp(2rem, 5vw, 3.5rem)',
+  fontWeight = 800,
   fontFamily = 'inherit',
   color = '#fff',
   enableHover = true,
-  baseIntensity = 0.18,
-  hoverIntensity = 0.5,
-  fuzzRange = 30,
-  fps = 60,
+  baseIntensity = 0.06,
+  hoverIntensity = 0.35,
+  fuzzRange = 14,
+  fps = 45,
   direction = 'horizontal',
   transitionDuration = 0,
   clickEffect = false,
   glitchMode = false,
-  glitchInterval = 2000,
+  glitchInterval = 6000,
   glitchDuration = 200,
   gradient = null,
   letterSpacing = 0,
@@ -50,15 +50,27 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
   style
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const textLabel = React.Children.toArray(children).join('');
 
   useEffect(() => {
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let isCancelled = false;
-    let glitchTimeoutId: NodeJS.Timeout;
-    let glitchEndTimeoutId: NodeJS.Timeout;
-    let clickTimeoutId: NodeJS.Timeout;
+    let glitchTimeoutId: ReturnType<typeof setTimeout>;
+    let glitchEndTimeoutId: ReturnType<typeof setTimeout>;
+    let clickTimeoutId: ReturnType<typeof setTimeout>;
     const canvas = canvasRef.current as CustomCanvasElement | null;
     if (!canvas) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isInView = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
 
     const init = async () => {
       const ctx = canvas.getContext('2d');
@@ -89,8 +101,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         document.body.removeChild(temp);
       }
 
-      const text = React.Children.toArray(children).join('');
-
+      const text = textLabel;
       const offscreen = document.createElement('canvas');
       const offCtx = offscreen.getContext('2d');
       if (!offCtx) return;
@@ -116,12 +127,11 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 
       const textBoundingWidth = Math.ceil(letterSpacing !== 0 ? totalWidth : actualLeft + actualRight);
       const tightHeight = Math.ceil(actualAscent + actualDescent);
-
-      const extraWidthBuffer = 10;
+      const extraWidthBuffer = 8;
       const offscreenWidth = textBoundingWidth + extraWidthBuffer;
 
-      offscreen.width = offscreenWidth;
-      offscreen.height = tightHeight;
+      offscreen.width = Math.max(1, offscreenWidth);
+      offscreen.height = Math.max(1, tightHeight);
 
       const xOffset = extraWidthBuffer / 2;
       offCtx.font = `${fontWeight} ${fontSizeStr} ${computedFontFamily}`;
@@ -145,16 +155,18 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         offCtx.fillText(text, xOffset - actualLeft, actualAscent);
       }
 
-      const horizontalMargin = fuzzRange + 20;
-      const verticalMargin = 0;
+      const horizontalMargin = prefersReducedMotion ? 4 : Math.min(fuzzRange, 12);
       canvas.width = offscreenWidth + horizontalMargin * 2;
-      canvas.height = tightHeight + verticalMargin * 2;
-      ctx.translate(horizontalMargin, verticalMargin);
+      canvas.height = Math.max(1, tightHeight);
+      ctx.translate(horizontalMargin, 0);
+
+      if (prefersReducedMotion) {
+        ctx.drawImage(offscreen, 0, 0);
+        return;
+      }
 
       const interactiveLeft = horizontalMargin + xOffset;
-      const interactiveTop = verticalMargin;
       const interactiveRight = interactiveLeft + textBoundingWidth;
-      const interactiveBottom = interactiveTop + tightHeight;
 
       let isHovering = false;
       let isClicking = false;
@@ -181,23 +193,16 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
       const run = (timestamp: number) => {
         if (isCancelled) return;
 
-        if (timestamp - lastFrameTime < frameDuration) {
+        if (!isInView || timestamp - lastFrameTime < frameDuration) {
           animationFrameId = window.requestAnimationFrame(run);
           return;
         }
         lastFrameTime = timestamp;
 
-        ctx.clearRect(
-          -fuzzRange - 20,
-          -fuzzRange - 10,
-          offscreenWidth + 2 * (fuzzRange + 20),
-          tightHeight + 2 * (fuzzRange + 10)
-        );
+        ctx.clearRect(-horizontalMargin, 0, canvas.width, canvas.height);
 
-        if (isClicking) {
-          targetIntensity = 1;
-        } else if (isGlitching) {
-          targetIntensity = 1;
+        if (isClicking || isGlitching) {
+          targetIntensity = 0.85;
         } else if (isHovering) {
           targetIntensity = hoverIntensity;
         } else {
@@ -215,39 +220,15 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
           currentIntensity = targetIntensity;
         }
 
-        if (direction === 'horizontal') {
-          // Horizontal: shift each row left/right
-          for (let j = 0; j < tightHeight; j++) {
-            const dx = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange);
-            ctx.drawImage(offscreen, 0, j, offscreenWidth, 1, dx, j, offscreenWidth, 1);
-          }
-        } else if (direction === 'vertical') {
-          // Vertical: shift each column up/down
+        if (direction === 'vertical') {
           for (let i = 0; i < offscreenWidth; i++) {
             const dy = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange);
             ctx.drawImage(offscreen, i, 0, 1, tightHeight, i, dy, 1, tightHeight);
           }
         } else {
-          // Both: shift each row horizontally, then shift each column vertically
-          // First pass: draw with horizontal displacement to a temp position
           for (let j = 0; j < tightHeight; j++) {
             const dx = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange);
             ctx.drawImage(offscreen, 0, j, offscreenWidth, 1, dx, j, offscreenWidth, 1);
-          }
-          // Second pass: read what we just drew and apply vertical displacement
-          const tempData = ctx.getImageData(0, 0, offscreenWidth + fuzzRange, tightHeight + fuzzRange);
-          ctx.clearRect(
-            -fuzzRange - 20,
-            -fuzzRange - 10,
-            offscreenWidth + 2 * (fuzzRange + 20),
-            tightHeight + 2 * (fuzzRange + 10)
-          );
-          ctx.putImageData(tempData, 0, 0);
-          for (let i = 0; i < offscreenWidth + fuzzRange; i++) {
-            const dy = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange * 0.5);
-            const colData = ctx.getImageData(i, 0, 1, tightHeight + fuzzRange);
-            ctx.clearRect(i, -fuzzRange, 1, tightHeight + 2 * fuzzRange);
-            ctx.putImageData(colData, i, dy);
           }
         }
         animationFrameId = window.requestAnimationFrame(run);
@@ -255,16 +236,12 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 
       animationFrameId = window.requestAnimationFrame(run);
 
-      const isInsideTextArea = (x: number, y: number) => {
-        return x >= interactiveLeft && x <= interactiveRight && y >= interactiveTop && y <= interactiveBottom;
-      };
-
       const handleMouseMove = (e: MouseEvent) => {
         if (!enableHover) return;
         const rect = canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        isHovering = isInsideTextArea(x, y);
+        const scaleX = canvas.width / (rect.width || 1);
+        const x = (e.clientX - rect.left) * scaleX;
+        isHovering = x >= interactiveLeft && x <= interactiveRight;
       };
 
       const handleMouseLeave = () => {
@@ -280,32 +257,16 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         }, 150);
       };
 
-      const handleTouchMove = (e: TouchEvent) => {
-        if (!enableHover) return;
-        e.preventDefault();
-        const rect = canvas.getBoundingClientRect();
-        const touch = e.touches[0];
-        const x = touch.clientX - rect.left;
-        const y = touch.clientY - rect.top;
-        isHovering = isInsideTextArea(x, y);
-      };
-
-      const handleTouchEnd = () => {
-        isHovering = false;
-      };
-
       if (enableHover) {
         canvas.addEventListener('mousemove', handleMouseMove);
         canvas.addEventListener('mouseleave', handleMouseLeave);
-        canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
-        canvas.addEventListener('touchend', handleTouchEnd);
       }
 
       if (clickEffect) {
         canvas.addEventListener('click', handleClick);
       }
 
-      const cleanup = () => {
+      canvas.cleanupFuzzyText = () => {
         window.cancelAnimationFrame(animationFrameId);
         clearTimeout(glitchTimeoutId);
         clearTimeout(glitchEndTimeoutId);
@@ -313,21 +274,18 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         if (enableHover) {
           canvas.removeEventListener('mousemove', handleMouseMove);
           canvas.removeEventListener('mouseleave', handleMouseLeave);
-          canvas.removeEventListener('touchmove', handleTouchMove);
-          canvas.removeEventListener('touchend', handleTouchEnd);
         }
         if (clickEffect) {
           canvas.removeEventListener('click', handleClick);
         }
       };
-
-      canvas.cleanupFuzzyText = cleanup;
     };
 
     init();
 
     return () => {
       isCancelled = true;
+      observer.disconnect();
       window.cancelAnimationFrame(animationFrameId);
       clearTimeout(glitchTimeoutId);
       clearTimeout(glitchEndTimeoutId);
@@ -337,7 +295,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
       }
     };
   }, [
-    children,
+    textLabel,
     fontSize,
     fontWeight,
     fontFamily,
@@ -358,16 +316,20 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
   ]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={className}
-      style={{
-        marginLeft: `-${fuzzRange + 20}px`,
-        marginRight: `-${fuzzRange + 20}px`,
-        display: 'block',
-        ...style
-      }}
-    />
+    <span className="inline-block max-w-full align-top">
+      <span className="sr-only">{textLabel}</span>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={className}
+        style={{
+          display: 'block',
+          maxWidth: '100%',
+          height: 'auto',
+          ...style
+        }}
+      />
+    </span>
   );
 };
 

@@ -258,7 +258,7 @@ export default function App() {
               </h4>
               <ul className="space-y-3 font-mono text-[13px] text-zinc-400 flex flex-col items-center sm:items-start">
                 <li>
-                  <a href="#" className="flex items-center gap-3 hover:text-white transition-colors duration-200">
+                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white transition-colors duration-200">
                     <FileText size={14} className="text-zinc-600" />
                     <span>Resume (PDF)</span>
                   </a>

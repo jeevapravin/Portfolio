@@ -29,9 +29,9 @@ export default function GlobalNavigation() {
           {/* Minimalist raw hyperlinks */}
           <div className="hidden md:flex items-center gap-5 text-zinc-400">
             <a
-              href="https://jeevapravin.github.io/resume.pdf"
+              href="/resume.pdf"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-white transition-colors uppercase relative group"
             >
               Resume (PDF)

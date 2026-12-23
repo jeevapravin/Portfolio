@@ -26,7 +26,9 @@ export default defineConfig(({ mode }) => {
           if (!dir) return
           const home = readFileSync(dir + '/index.html', 'utf8')
           mkdirSync(dir + '/work', { recursive: true })
-          for (const p of studies) {
+          writeFileSync(dir + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ['https://jeevapravin.me/', ...studies.map(p => 'https://jeevapravin.me/work/' + encodeURIComponent(p.id))].map(url => '<url><loc>' + url + '</loc></url>').join('\n') + '\n</urlset>\n')
+            writeFileSync(dir + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://jeevapravin.me/sitemap.xml\n')
+              for (const p of studies) {
             const title = p.title + ' — Jeeva Pravin P K'
             const html = home
               .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')

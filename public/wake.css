@@ -156,7 +156,7 @@
     border: 3px solid #192938;
     box-shadow: 0 0 0 2px #8296a1, 0 3px 0 2px #314453;
   }
-  .launch-track::before {
+  html[data-entry='again'] .launch-track::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -166,7 +166,7 @@
       linear-gradient(90deg,#62859c,#a4c1b9,#ffbd78,#f47643);
     animation: fuel 1.52s steps(24) .12s both;
   }
-  .launch-track::after {
+  html[data-entry='again'] .launch-track::after {
     content: '';
     position: absolute;
     width: 32px;

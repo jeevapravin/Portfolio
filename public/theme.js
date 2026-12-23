@@ -1,5 +1,5 @@
 ;(function () {
-  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
+  let theme = 'day'
   try {
     const choice = localStorage.getItem('observer-light')
     if (choice === 'night' || choice === 'day') theme = choice

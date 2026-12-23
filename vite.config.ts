@@ -33,8 +33,8 @@ export default defineConfig(({ mode }) => {
               .replace('Jeeva’s World • Jeeva Pravin P K', title)
               .replace('Software, AI and IoT projects from Chennai.', p.summary)
               .replaceAll(
-                'https://www.jeevapravin.me/"',
-                'https://www.jeevapravin.me/work/' + p.id + '"',
+                'https://jeevapravin.me/"',
+                'https://jeevapravin.me/work/' + p.id + '"',
               )
               .replace('observer.jpg', studies.indexOf(p) < 4 ? p.id + '.jpg' : 'observer.jpg')
               .replace(

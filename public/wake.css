@@ -1,0 +1,186 @@
+/* The boot mark is present before the React bundle. Nothing waits for the animation. */
+#wake {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-entry] #wake {
+    display: grid;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    place-items: center;
+    background: #ede9df;
+    animation: safety 0s 3s forwards;
+  }
+  html[data-theme='night'] #wake {
+    background: #10203b;
+  }
+  #wake i,
+  .chip-eye {
+    display: block;
+    width: 96px;
+    height: 88px;
+    position: relative;
+    background: center/contain no-repeat url('/pixel.svg');
+    image-rendering: pixelated;
+  }
+  #wake i {
+    animation: assemble 0.42s steps(5) both;
+  }
+  #wake i:after,
+  .chip-eye:after {
+    content: '';
+    position: absolute;
+    inset: 40.91% 37.5% 22.73% 20.83%;
+    background: linear-gradient(#fff5dc 41%, #213448 41% 63%, #fff5dc 63%);
+    opacity: 0;
+  }
+  #wake i:after {
+    animation: wink 0.26s 0.43s steps(1) both;
+  }
+  html[data-entry='again'] #wake i {
+    animation: none;
+  }
+  html[data-entry='again'] #wake i:after {
+    animation-delay: 1.6s;
+  }
+  html[data-entry='again'] #wake {
+    animation: iris 0.94s 1.55s ease-in forwards;
+  }
+  html[data-entry='first']:has(.observer[data-ready='yes']) #wake {
+    animation: iris 0.79s ease-in forwards;
+  }
+  @keyframes assemble {
+    from {
+      clip-path: inset(100% 0 0);
+      translate: 0 12px;
+    }
+    to {
+      clip-path: inset(0);
+      translate: 0 0;
+    }
+  }
+  @keyframes wink {
+    20%,
+    72% {
+      opacity: 1;
+    }
+  }
+  @keyframes safety {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes iris {
+    0%,
+    38% {
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%,
+        50% 50%
+      );
+    }
+    100% {
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+        -30% 25%,
+        25% -30%,
+        75% -30%,
+        130% 25%,
+        130% 75%,
+        75% 130%,
+        25% 130%,
+        -30% 75%,
+        -30% 25%
+      );
+      visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-entry='again'] #wake:before {
+    content: '';
+    position: absolute;
+    bottom: calc(50% + 56px);
+    width: min(160px, 31vw, 29vh);
+    aspect-ratio: 1;
+    background: #fcfaef url('/relod.webp') center/94% no-repeat;
+    box-shadow: 0 8px 24px #16213430;
+    rotate: -6deg;
+    animation: horses 1.92s both;
+  }
+  @keyframes horses {
+    0%,
+    100% {
+      opacity: 0;
+      translate: 0 16px;
+      scale: 0.92;
+    }
+    18%,
+    82% {
+      opacity: 1;
+      translate: none;
+      scale: 1;
+    }
+  }
+}
+
+/* Decorative reload sequence. Finish before the iris opens. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-entry='again'] .launch-track {
+    position: absolute;
+    top: calc(50% + 66px);
+    width: 216px;
+    height: 24px;
+    box-sizing: content-box;
+    background: #192938;
+    border: 3px solid #192938;
+    box-shadow: 0 0 0 2px #8296a1, 0 3px 0 2px #314453;
+  }
+  .launch-track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg,transparent 0 7px,#192938 7px 8px),
+      repeating-linear-gradient(transparent 0 7px,#192938 7px 8px),
+      linear-gradient(90deg,#62859c,#a4c1b9,#ffbd78,#f47643);
+    animation: fuel 1.52s steps(24) .12s both;
+  }
+  .launch-track::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 24px;
+    background: url('/launch.svg') center/contain no-repeat;
+    image-rendering: pixelated;
+    animation: launch 1.52s steps(24) .12s both;
+  }
+  @keyframes fuel {
+    from { clip-path: inset(0 192px 0 0) }
+    to { clip-path: inset(0) }
+  }
+  @keyframes launch {
+    from { transform: translateX(-4px) }
+    to { transform: translateX(188px) }
+  }
+}

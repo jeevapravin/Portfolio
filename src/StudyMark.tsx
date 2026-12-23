@@ -1,0 +1,33 @@
+import { motion } from 'motion/react'
+
+// Front elevations on the same registration grid as the airfield.
+const shapes = [
+  'M93 39H190L229 78V236H93ZM190 39V78H229M117 111H204M117 136H204M117 161H171M117 186H196M81 57H67V256H211V247',
+  'M62 144C99 144 96 72 142 72S194 144 254 144M62 144H254M62 144C99 144 96 216 142 216S194 144 254 144M142 72V216M90 56H64V82M226 56H252V82M90 232H64V206M226 232H252V206',
+  'M57 72H93V219H57ZM93 49H129V219H93ZM129 84H165V219H129ZM165 77L199 65L249 207L215 219ZM65 185H86M101 185H121M138 185H157M213 186L232 179M43 220H265',
+  'M161 95L112 221H208ZM129 181L187 169M124 192L198 202M155 89a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M137 64Q111 88 137 114M185 64Q211 88 185 114M118 44Q68 89 118 134M204 44Q254 89 204 134M94 221H230',
+  'M63 174V137H227V174H210M109 174H166M82 137V73H138V137M82 91H138M82 118H138M157 135V94H210V135M210 113H259V135M245 153L252 145M267 154L263 145M63 181a23 23 0 1 0 46 0a23 23 0 1 0 -46 0M166 181a23 23 0 1 0 46 0a23 23 0 1 0 -46 0',
+  'M91 101H222L207 224H108ZM86 94L209 48 214 59 91 107ZM132 130V198M156 130V198M180 130V198M238 74Q254 88 238 103M248 60Q279 88 248 117',
+  'M62 124H241L270 194H35ZM35 194V218H270V194M88 158a65 19 0 1 0 130 0a65 19 0 1 0 -130 0M116 101q12-12 0-24t0-24M153 101q12-12 0-24t0-24M190 101q12-12 0-24t0-24',
+  'M119 44H201M130 44V118L70 217Q65 230 79 230H239Q255 230 250 217L190 118V44M103 163Q132 145 162 163T217 163M122 191H197M153 74H130M153 96H130',
+]
+export function StudyMark({ index, paused }: { index: number; paused: boolean }) {
+  return (
+    <svg className="study-mark" stroke="currentColor" viewBox="0 0 320 288" aria-hidden fill="none">
+      <circle cx="160" cy="144" r="138" strokeDasharray="1 6" />
+      <circle cx="160" cy="144" r="121" opacity=".2" />
+      <path d="M160 0V288M0 144H320" strokeDasharray="4 4" opacity=".35" />
+      <path d={shapes[index]} opacity=".15" strokeWidth="3" />
+      <motion.path
+        d={shapes[index]}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: paused ? 1 : 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: paused ? 0 : 1.2, ease: 'easeOut' }}
+      />
+      <path d="M155 1h10v10h-10Z" fill="var(--orange)" stroke="none" />
+    </svg>
+  )
+}

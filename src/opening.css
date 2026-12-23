@@ -1,0 +1,868 @@
+:root {
+  --paper: #ede9df;
+  --ink: #222428;
+  --orange: #f45b35;
+  --sky: #a8c8da;
+  --sage: #b8cbb5;
+  --surface: #f6f3eb;
+  --muted: #45494c;
+  --cloud: #fff9ea;
+  --distant: #b2cbd2;
+  --far: #91b5c6;
+  --ridge: #a2bdb9;
+  --field: #adbdac;
+  --hill: #b8cbb5;
+  --grove: #85a9a4;
+  --grass: #93b3a3;
+  --trees: #617f77;
+  --ledge: #abc0a0;
+  --sunlit: #fffae9;
+  --mist: #ebf0e8;
+  --rust: #ec5924;
+  --tile: #e1ded4;
+}
+html[data-theme='night'] {
+  --paper: #101c2c;
+  --ink: #f1ede4;
+  --surface: #142437;
+  --muted: #c3d0d7;
+  --trace: #a8c8da;
+  --cloud: #607491;
+  --distant: #485c74;
+  --far: #394e66;
+  --ridge: #35475a;
+  --field: #2f4551;
+  --hill: #29434b;
+  --grove: #23404b;
+  --grass: #223843;
+  --trees: #162e37;
+  --ledge: #223748;
+  --sunlit: #ffcc91;
+  --mist: #92abba;
+  --rust: #fc773c;
+  --tile: #1c3044;
+}
+header {
+  z-index: 50;
+}
+header .utils {
+  gap: 2px;
+}
+header .pause svg {
+  width: 14px;
+}
+.opening {
+  height: auto;
+  position: relative;
+  isolation: isolate;
+}
+.opening:after {
+  content: '';
+  display: block;
+  height: 300svh;
+}
+.runway,
+.waypoint {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 300svh;
+}
+.opening .waypoint {
+  height: 1px;
+  top: 300svh;
+  scroll-margin-top: 0 !important;
+}
+.opening #about {
+  top: 149svh;
+}
+.tracking {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.set,
+.courier-layer {
+  position: absolute;
+  isolation: isolate;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: clip;
+}
+.set {
+  background: var(--paper);
+  transition: background-color 0.64s;
+}
+.courier-layer {
+  pointer-events: none;
+  z-index: 7;
+}
+.registration {
+  position: absolute;
+  inset: var(--head) var(--g);
+  border-block: 1px solid var(--guide);
+  pointer-events: none;
+}
+.registration i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: -5px;
+  top: -5px;
+  background:
+    linear-gradient(currentColor, currentColor) center/1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center/100% 1px no-repeat;
+  opacity: 0.68;
+}
+.registration i:nth-child(2n) {
+  left: auto;
+  right: -5px;
+}
+.registration i:nth-child(n + 3) {
+  top: auto;
+  bottom: -5px;
+}
+.opening h1 {
+  font-variation-settings: 'wdth' 121;
+  font-weight: 695;
+  letter-spacing: -0.063em;
+  word-spacing: 0.092em;
+  top: calc(var(--head) + 2.5svh);
+  line-height: 0.94;
+}
+.opening .ra,
+.opening .in {
+  letter-spacing: -0.049em;
+}
+.opening .va {
+  letter-spacing: -0.076em;
+}
+.opening .je {
+  letter-spacing: -0.061em;
+}
+.opening .assembly {
+  width: min(65vw, 76svh);
+  z-index: 2;
+}
+.optical-gauge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--trace);
+}
+.contact-shadow {
+  position: absolute;
+  top: 79%;
+  left: 7%;
+  height: 22%;
+  width: 91%;
+  border-radius: 100%;
+  background: radial-gradient(closest-side, #10171c 32%, #172128bb 71%, transparent 99%);
+  filter: blur(4px);
+}
+.opening .scene:before {
+  animation: warmup 1.3s ease-in-out infinite;
+}
+.focus-ring {
+  position: absolute;
+  inset: 25%;
+  border: 1px solid var(--orange);
+  border-radius: 100%;
+  animation: lock-on 1s alternate infinite;
+}
+.focus-ring:after,
+.focus-ring:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 12px;
+  background: var(--orange);
+}
+.focus-ring:after {
+  top: auto;
+  bottom: -6px;
+}
+@keyframes lock-on {
+  to {
+    transform: rotate(120deg) scale(0.76);
+  }
+}
+.scene[data-ready='yes'] .focus-ring {
+  animation: locked 0.62s ease-out forwards;
+}
+@keyframes locked {
+  from {
+    transform: scale(0.76);
+    opacity: 0.94;
+  }
+  to {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-ring {
+    display: none;
+  }
+}
+.paused .focus-ring {
+  display: none;
+}
+.slipstream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.slipstream .loop {
+  animation: trail 5s linear infinite;
+}
+@keyframes trail {
+  to {
+    stroke-dashoffset: -105;
+  }
+}
+@media (max-width: 739px), (max-aspect-ratio: 92/100) {
+  .slipstream {
+    display: none;
+  }
+}
+
+.opening .scene[data-ready='yes'] {
+  animation: focus-in 0.54s cubic-bezier(0.18, 0.72, 0.18, 1) both;
+}
+@keyframes warmup {
+  50% {
+    filter: brightness(0.88);
+  }
+}
+@keyframes focus-in {
+  from {
+    filter: blur(3px);
+    transform: scale(0.98);
+  }
+  to {
+    filter: blur(0);
+    transform: none;
+  }
+}
+.opening .callout {
+  top: auto;
+  bottom: 18%;
+  font-size: clamp(11px, 0.83vw, 15px);
+}
+.opening .callout:before {
+  height: 1.8vw;
+  width: 6vw;
+}
+.opening .intro {
+  bottom: 15%;
+  width: 24%;
+}
+.opening .intro p {
+  font-size: clamp(20px, 1.92vw, 44px);
+}
+.opening .bottom a:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.opening .bottom a:last-child {
+  gap: 8px;
+}
+.opening .bio {
+  max-width: 42vw;
+}
+.opening .mid,
+.opening .handoff-title {
+  font-weight: 660;
+  letter-spacing: -0.06em;
+}
+.handoff-title {
+  position: absolute;
+  top: 39%;
+  left: var(--g);
+}
+.handoff-title h2 {
+  margin-top: 0.35em;
+  font-size: min(6.4vw, 11svh);
+}
+.opening .mid {
+  font-size: min(6.65vw, 11.5svh);
+}
+.airfield,
+.atmosphere,
+.afterglow,
+.skyview,
+.vista,
+.apron,
+.sky-art,
+.panorama,
+.reveal-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atmosphere {
+  background: linear-gradient(179deg, #accddd 0%, #ccdee0 29%, #f9edd9 60%, #eae4d5 72%);
+}
+.afterglow {
+  background: linear-gradient(178deg, #101c2c 0%, #263d58 36%, #766d83 53%, #e48868 67%);
+  opacity: 0;
+  transition: opacity 0.93s;
+}
+[data-theme='night'] .afterglow {
+  opacity: 1;
+}
+.panorama *,
+.sky-art * {
+  transition:
+    fill 0.8s,
+    stroke 0.7s,
+    opacity 0.8s;
+}
+.sun-disc {
+  position: absolute;
+  left: 74%;
+  top: 38.3%;
+  width: min(6.6vw, 10.4svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 0 65px 22px #fff0cb88;
+  transition:
+    transform 1s,
+    box-shadow 1s,
+    background 0.9s;
+}
+[data-theme='night'] .sun-disc {
+  background: #fcf2d7;
+  box-shadow: 0 0 50px 9px #ffc6a157;
+  transform: translate(0, -28%) scale(0.76);
+}
+.starlight {
+  opacity: 0;
+  fill: var(--ink);
+}
+[data-theme='night'] .starlight {
+  opacity: 0.75;
+}
+.clouds {
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.rotor {
+  animation: spin 17s linear infinite;
+}
+.windsock {
+  animation: breeze 2.7s ease-in-out alternate infinite;
+  transform-origin: 0 -91px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breeze {
+  from {
+    transform: rotate(3deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(22px);
+  }
+}
+.apron {
+  top: 67.9%;
+  height: 60%;
+  overflow: clip;
+  background: linear-gradient(0deg, var(--paper) 62%, transparent 100%), var(--tile);
+  perspective: 53svh;
+  perspective-origin: 50% 2%;
+  transition: background-color 0.7s;
+}
+.apron:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, transparent, var(--paper) 56%);
+  opacity: 0.73;
+}
+.paving {
+  position: absolute;
+  left: -75%;
+  width: 250%;
+  height: 220%;
+  top: -6%;
+  background:
+    linear-gradient(90deg, var(--guide) 1.2px, transparent 1.2px) center top/11% 100%,
+    linear-gradient(var(--guide) 1.1px, transparent 1.1px) center top/100% 13%;
+  transform-origin: 50% 0;
+  opacity: 0.78;
+}
+.paving:after {
+  content: '';
+  position: absolute;
+  inset: 3% 43% 0;
+  border-inline: 4px double var(--cloud);
+  opacity: 0.87;
+}
+.flight {
+  position: absolute;
+  width: min(5.25vw, 8.4svh);
+  aspect-ratio: 96/75;
+}
+.glider {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 4px 4px #55442c16);
+}
+.glider svg,
+.wing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wing {
+  background: #f55730;
+}
+
+.reveal-sheet {
+  z-index: 6;
+  background: var(--surface);
+}
+.first-work {
+  position: relative;
+  z-index: 5;
+  min-height: 100svh;
+}
+.first-work[inert] {
+  pointer-events: none;
+}
+.first-work .landing {
+  min-height: 100svh;
+  padding-top: calc(var(--head) + 3.4svh);
+  padding-bottom: 3svh;
+}
+.first-work .projectbody {
+  padding-top: 3svh;
+}
+.first-work .visual {
+  transform-origin: 35% 35%;
+}
+.first-work .pipeline svg {
+  max-height: 48svh;
+}
+.first-work .copy h2 {
+  letter-spacing: -0.058em;
+}
+.first-work .pipeline .scope {
+  color: var(--trace);
+}
+
+@media (max-width: 955px) {
+  .opening .intro {
+    width: 27%;
+  }
+  .opening .intro p {
+    font-size: 19px;
+  }
+  .opening .callout:before {
+    display: none;
+  }
+  .opening .assembly {
+    width: min(59vw, 76svh);
+  }
+  .opening .bio {
+    max-width: 44vw;
+  }
+}
+@media (max-width: 739px), (max-aspect-ratio: 92/100) {
+  .opening h1 {
+    top: calc(var(--head) + 4svh);
+  }
+  .opening .assembly {
+    width: min(105vw, 49svh);
+  }
+  .opening .intro {
+    width: 57%;
+    bottom: 12.5%;
+  }
+  .opening .intro p {
+    font-size: clamp(16px, min(4.95vw, 2.5svh), 30px);
+  }
+  .opening .callout {
+    bottom: 14.7%;
+    font-size: clamp(9px, 2.35vw, 13px);
+  }
+  .opening .callout:before {
+    display: none;
+  }
+  .opening .bio {
+    max-width: none;
+    width: 90%;
+  }
+  .opening .mid {
+    font-size: min(11vw, 8svh);
+  }
+  .opening .bottom span {
+    display: none;
+  }
+  .opening .bottom a:nth-child(2) {
+    left: 0;
+    transform: none;
+  }
+  .opening .bottom a:last-child {
+    margin-left: auto;
+  }
+  .panorama,
+  .sky-art {
+    width: 150%;
+    left: -25%;
+    height: 75%;
+    top: 9%;
+  }
+  .sun-disc {
+    left: 77%;
+    top: 27%;
+    width: 11vw;
+  }
+  .apron {
+    top: 59.6%;
+  }
+  .flight {
+    width: 11vw;
+  }
+  .handoff-title {
+    top: 58%;
+  }
+  .handoff-title h2 {
+    font-size: 10vw;
+  }
+  .first-work .landing {
+    padding-bottom: 6svh;
+  }
+  .first-work .projectbody {
+    display: flex;
+    flex-direction: column;
+    gap: 2.7svh;
+    align-items: stretch;
+  }
+  .first-work .visual {
+    order: -1;
+  }
+  .first-work .copy h2 {
+    font-size: 10vw;
+  }
+  .first-work .copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .first-work .copy .position {
+    margin-bottom: 1.35em;
+  }
+  .first-work .copy h3 {
+    margin-top: 0;
+  }
+  .first-work .pipeline svg {
+    max-height: 32svh;
+  }
+  .first-work .readout {
+    min-height: 5.35em;
+  }
+}
+@media (max-width: 409px) {
+  header nav a:nth-child(2) {
+    display: flex;
+  }
+  header nav a:nth-child(4) {
+    display: none;
+  }
+}
+
+:root {
+  --layer-lilac: #c9bde0;
+}
+[data-theme='night'] {
+  --layer-lilac: #5c517a;
+}
+.first-work :is(.scope, .cap, .tabline, .readout, .copy) {
+  opacity: var(--details);
+}
+.opening .handoff-title {
+  z-index: 8;
+}
+.handoff-title p {
+  max-width: 32ch;
+  margin-top: 1.5em;
+  font-size: clamp(17px, 1.45vw, 28px);
+  line-height: 1.34;
+}
+.opening .intro p {
+  max-width: 14em;
+  letter-spacing: -0.025em;
+}
+.opening .bottom {
+  font-weight: 500;
+}
+
+.flight {
+  animation: flight-bob 3.7s ease-in-out alternate infinite;
+}
+@keyframes flight-bob {
+  from {
+    translate: 0 -4px;
+  }
+  to {
+    translate: 0 4px;
+  }
+}
+.opening .intro .label {
+  font-size: clamp(11px, 0.92vw, 17px);
+}
+.opening .intro p {
+  color: var(--ink);
+}
+.first-work .landing {
+  background: linear-gradient(transparent 100svh, var(--surface) 100svh);
+}
+.opening h1 {
+  word-spacing: 0.132em;
+  letter-spacing: -0.057em;
+}
+@media (max-width: 739px), (max-aspect-ratio: 92/100) {
+  .handoff-title {
+    top: 56%;
+  }
+  .handoff-title p {
+    margin-top: 1em;
+    font-size: clamp(15px, 1.95svh, 23px);
+  }
+  .first-work .landing {
+    padding-top: calc(var(--head) + 2svh);
+  }
+  .opening .intro {
+    width: 55%;
+    bottom: 14.4%;
+  }
+  .opening .intro .label {
+    font-size: clamp(10px, 2.55vw, 13px);
+  }
+  .opening .bottom {
+    font-size: 11px;
+  }
+  .opening .callout {
+    font-size: clamp(9px, 2.5vw, 12px);
+  }
+  .panorama,
+  .sky-art {
+    width: 140%;
+    left: -20%;
+  }
+}
+@media (max-width: 360px) {
+  header nav {
+    gap: 8px;
+  }
+  header .utils {
+    gap: 0;
+  }
+  .opening .callout {
+    font-size: 9px;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 12/10) {
+  :root {
+    --head: 48px;
+  }
+  .opening .assembly {
+    width: 70svh;
+  }
+  .opening h1 {
+    top: 12%;
+  }
+  .opening .intro {
+    width: 28%;
+    bottom: 17%;
+  }
+  .opening .intro p {
+    font-size: clamp(14px, 2vw, 18px);
+  }
+  .opening .callout {
+    bottom: 17%;
+  }
+  .opening .bio {
+    max-width: 49vw;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .bio p,
+  .education {
+    font-size: 13px;
+    line-height: 1.24;
+    margin: 4px 0;
+  }
+  .opening .bio h2 {
+    display: none;
+  }
+  .profile img {
+    width: 32px;
+    height: 32px;
+  }
+  .opening .bio .action {
+    min-height: 32px;
+    font-size: 14px;
+  }
+  .opening .mid {
+    font-size: 6.4vw;
+    top: 34%;
+  }
+  .opening .handoff-title {
+    top: 27%;
+  }
+  .opening .handoff-title h2 {
+    font-size: 6vw;
+  }
+  .handoff-title p {
+    font-size: 14px;
+    max-width: 28ch;
+  }
+  .first-work .projectbody {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 4vw;
+  }
+  .first-work .visual {
+    order: 1;
+  }
+  .first-work .copy h2 {
+    font-size: 5.4vw;
+  }
+  .first-work .pipeline svg {
+    max-height: 41svh;
+  }
+  .first-work .scope {
+    font-size: 9px;
+  }
+}
+
+.set[data-beat='3'] .airfield,
+.set[data-beat='3'] .assembly {
+  visibility: hidden;
+}
+.set[data-beat='3'] *,
+.set[data-beat='3'] + .first-work + .courier-layer * {
+  animation-play-state: paused;
+}
+.set[data-beat='3'] .focus-ring {
+  display: none;
+}
+header .utils button:active svg {
+  transform: scale(0.87);
+}
+@media (max-width: 735px) and (min-aspect-ratio: 12/10) {
+  .opening .assembly {
+    width: 65svh;
+  }
+  .opening .mid {
+    top: 35%;
+  }
+}
+@media (max-height: 600px) and (max-aspect-ratio: 12/10) {
+  .opening .bio {
+    top: 38%;
+  }
+  .opening .bio p {
+    font-size: 14px;
+  }
+  .opening .bio .education {
+    margin-top: 6px;
+  }
+  .opening .intro {
+    bottom: 13%;
+  }
+  .opening .intro p {
+    font-size: 15px;
+  }
+  .opening .bio .action {
+    min-height: 33px;
+  }
+}
+/* Keep the letterform intact while the dot echoes the telemetry lamp. */
+.opening h1 .in {
+  display: inline-block;
+  background: linear-gradient(to bottom, var(--orange) 23%, var(--ink) 23%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .opening h1 .in {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 12/10) {
+  .opening .flight {
+    width: 5.2vw;
+  }
+  .opening h1 {
+    top: 14%;
+  }
+  .opening .callout {
+    font-size: 9px;
+  }
+  .opening .bottom,
+  .opening .intro .label {
+    font-size: 10px;
+  }
+  .opening .assembly {
+    width: 67svh;
+  }
+  .opening .bio .profile img {
+    height: 29px;
+    width: 29px;
+  }
+  .opening .bio h2 {
+    display: block;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(100%);
+    margin: 0;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 12/10) and (max-width: 739px) {
+  .opening .handoff-title {
+    top: 32%;
+  }
+  .opening .handoff-title p {
+    font-size: 13px;
+    max-width: 24ch;
+  }
+  .opening .mid {
+    top: 36%;
+    bottom: auto;
+  }
+  .opening .bio,
+  .opening .bio p {
+    font-size: 12.5px;
+  }
+  .opening .bio {
+    max-width: 48vw;
+  }
+  .opening .intro p {
+    font-size: 14px;
+  }
+}

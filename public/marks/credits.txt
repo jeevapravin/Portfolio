@@ -1,0 +1,22 @@
+Technology identifiers from Simple Icons v14.15.0 (https://simpleicons.org). See /simple-icons-license.md for the collection license. All marks belong to their respective owners. Git logo by Jason Long, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Monochrome display.
+
+Docker · https://www.docker.com/company/newsroom/media-resources
+Docusaurus · https://github.com/facebook/docusaurus/blob/67c40069d1062b5aae530b696e6f66bf9618a696/website/static/img/docusaurus.svg
+Espressif · https://www.espressif.com
+FastAPI · https://github.com/tiangolo/fastapi/blob/ffb4f77a11f83132b521ba0aac6c95792c19e797/docs/en/docs/img/icon-white.svg
+Git · https://git-scm.com/downloads/logos
+Go · https://blog.golang.org/go-brand · https://blog.golang.org/go-brand
+Google Gemini · https://gemini.google.com
+Meilisearch · https://www.meilisearch.com
+MQTT · https://mqtt.org
+Next.js · https://vercel.com/design/brands#next-js · https://vercel.com/design/brands#next-js
+NGINX · https://www.nginx.com/press/ · https://www.nginx.com/press/
+Node-RED · https://nodered.org/about/resources/
+Node.js · https://nodejs.org/en/about/branding · https://nodejs.org/en/about/branding
+Ollama · https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922
+PostgreSQL · https://wiki.postgresql.org/wiki/Logo · https://www.postgresql.org/about/policies/trademarks/
+Pydantic · https://github.com/pydantic/pydantic/blob/94c748001a32992a587694b999fb1f3d2f1fc1fe/docs/logo-white.svg
+Python · https://www.python.org/community/logos/ · https://www.python.org/community/logos/
+React · https://github.com/facebook/create-react-app/blob/282c03f9525fdf8061ffa1ec50dce89296d916bd/test/fixtures/relative-paths/src/logo.svg
+Tailscale · https://tailscale.com/press
+TypeScript · https://www.typescriptlang.org/branding · https://www.typescriptlang.org/branding

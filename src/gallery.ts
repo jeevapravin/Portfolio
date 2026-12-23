@@ -1,0 +1,23 @@
+export const gallery = [
+  ['8402', 'Into the mist', 'Walking down a rain-soaked road between green hills'],
+  ['0340', 'Window seat', 'Black shirt and a warm reflection in the glass'],
+  ['8550', 'Above the clouds', 'Friends together on a mountain overlook'],
+  ['8403', 'Rain on the hills', 'Rain moving across the valley', 'video'],
+  ['7481', 'Around one screen', 'A team working together at a table of laptops'],
+  ['1335', 'Low tide', 'A small crab on wet sand'],
+  ['8066', 'Looking up', 'Friends leaning into a low-angle photograph'],
+  ['7752', 'After dark', 'Neon lights at the bowling alley'],
+  ['8433', 'On the ridge', 'A view uphill through grass toward the skyline', 'video'],
+  ['4785', 'A night out', 'Three friends posing for a photo'],
+  ['2602', 'Off the ground', 'Crossing a zip line above red roofs'],
+  ['9568', 'Between classes', 'A group outside a campus building'],
+  ['5588', 'Blue hour', 'Portrait at the edge of the sea'],
+  ['8075', 'Open air', 'A sunny outdoor selfie'],
+  ['8518', 'Back together', 'Friends sitting in front of a painted wall'],
+  ['9719', 'Last light', 'Portrait under the warm lights of the Old Courtyard Hotel'],
+].map(([id, caption, alt, kind]) => ({
+  src: '/photos/' + id + '.webp',
+  caption,
+  alt,
+  clip: kind ? '/photos/' + id + '.mp4' : undefined,
+}))

@@ -4,6 +4,7 @@
       "maxDuration": 60
     }
   },
+  "redirects": [{"source": "/:path*", "has": [{"type": "host", "value": "www.jeevapravin.me"}], "destination": "https://jeevapravin.me/:path*", "permanent": true}],
   "rewrites": [
     {
       "source": "/work/:slug",
